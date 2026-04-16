@@ -1,0 +1,451 @@
+@font-face {
+    font-family: '8bit';
+    src: url('../assets/8bitoperator_jve.ttf');
+}
+
+@font-face {
+    font-family: 'Arc';
+    src: url('../assets/Architexture.ttf');
+}
+
+*{
+    margin:0;
+    padding: 0;
+}
+
+header{
+    width: 100%;
+    height: 1080px;
+    background-color: #2F2F31;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .header_workspace{
+        width: 1280px;
+        height: 872px;
+        // background-color: aquamarine;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .hw_logo{
+
+            height: 97px;
+            width: 272px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            img{
+                width: 95px;
+                height: 95px;
+            }
+
+            p{
+                font-family: '8bit';
+                color: white;
+                font-size: 52px;
+            }
+        }
+
+        .hw_hard{
+            width: 1280px;
+            height: 719px;
+            // background-color: aquamarine;
+
+            .hwh_bigp{
+                font-family: '8bit';
+                color: white;
+                font-size: 128px;
+                // line-height: 70px;
+            }
+
+            .hwh_graybox{
+                width: 519px;
+                height: 320px;
+                background-color: #D9D9D9;
+                filter: drop-shadow(30px 30px 0px #1F2022);
+                position: relative;
+                top: 43px;
+                display: flex;
+                justify-content: center;
+                z-index: 2;
+
+                >p{
+                    width: 469px;
+                    color: black;
+                    font-family: 'Arc';
+                    font-size: 24px;
+                    line-height: 40px;
+                    position: relative;
+                    top: 44px;
+                }
+            }
+
+            .hwh_placeholder{
+                    position: absolute;
+                    width: 954px;
+                    height: 564px;
+                    top: 420px;
+                    left: 643px;
+                    z-index: 0;                    
+                }
+        }
+    }
+}
+
+.recents{
+    width: 100%;
+    height: 1080px;
+    background-color: #1F2022;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .r_workspace{
+        width: 1305px;
+        height: 811px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .r_name{
+            font-family: '8bit';
+            font-size: 128px;
+            color: white;
+        }
+
+        .r_3divs{
+            width: 100%;
+            height: 647px;
+            display: flex;
+
+            >div{
+                width: 435px;
+                height: 100%;
+
+                >div{
+                    width: 410px;
+                    height: 606px;
+                    background-color: #3B3B3B;
+                    filter: drop-shadow(25px 41px 0px #131415);
+                    display: flex;
+                    align-items: end;
+
+                    >button{
+                        width: 100%;
+                        height: 87px;
+                        border: none;
+                        background-color: #D9D9D9;
+
+                        >p{
+                            color: black;
+                            font-family: '8bit';
+                            font-size: 96px;
+                            cursor: pointer;
+                            width: 357px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.authors{
+    width: 100%;
+    height: 1080px;
+    background-color: #2F2F31;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .a_workspace{
+        width: 1305px;
+        height: 837px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .aw_title{
+            font-family: '8bit';
+            font-size: 128px;
+            color: white;
+        }
+
+        .aw_3divs{
+            width: 100%;
+            height: 527px;
+            display: flex;
+
+            .aw_1div{
+                width: 435px;
+                height: 100%;
+                display: flex;
+                justify-content: end;
+
+                .aw_divindiv{
+                    width: 410px;
+                    height: 502px;
+                    background-color: #D9D9D9;
+                    filter: drop-shadow(-25px 25px 0px black);
+                    display: flex;
+                    justify-content: center;
+
+                    >div{
+                        width: 360px;
+                        height: 425px;
+                        margin-top: 19px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+
+                        >div{
+                            width: 100%;
+                            height: 268px;
+                            background-color: #3B3B3B;
+                        }
+
+                        .awp1{
+                            font-family: '8bit';
+                            color: black;
+                            font-size: 96px;
+                        }
+
+                        .awp2{
+                            font-family: 'Arc';
+                            font-size: 24px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .learn_more{
+            width: 100%;
+            height: 111px;
+            display: flex;
+
+            >button{
+                width: 410px;
+                height: 87px;
+                border: none;
+                background-color: #D9D9D9;
+                margin-left: 25px;
+                filter: drop-shadow(-25px 24px 0px #131415);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                color: black;
+                font-family: '8bit';
+                font-size: 48px;
+                cursor: pointer;
+            }
+
+            >p{
+                font-family: 'Arc';
+                font-size: 24px;
+                color: white;
+                margin-left: 30px;
+                margin-top: 12px;
+                width: 837px;
+            }
+        }
+    }
+}
+
+.news{
+    width: 100%;
+    height: 1393px;
+    background-color: #1F2022;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .news_workspace{
+        width: 1305px;
+        height: 1182px;
+        // background-color: antiquewhite;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .news_notbd{
+            width: 100%;
+            height: 607px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .news_title{
+                color: white;
+                font-family: '8bit';
+                font-size: 128px;
+            }
+
+            .main_new{
+                width: 100%;
+                height: 443px;
+                display: flex;
+
+                .new_placeholder{
+                    width: 870px;
+                    height: 100%;
+                    display: flex;
+                    justify-content: end;
+                    // background-color: antiquewhite;
+
+                    >div{
+                        width: 845px;
+                        height: 418px;
+                        background-color: #3B3B3B;
+                        filter: drop-shadow(-25px 27px 0px #131415);
+                    }
+                }
+
+                .new_details{
+                    width: 435px;
+                    height: 100%;
+                    // background-color: antiquewhite;
+
+                    .nd1{
+                        font-family: '8bit';
+                        color: white;
+                        font-size: 96px;
+                        margin-left: 32px;
+                    }
+
+                    .nd2{
+                        font-family: 'Arc';
+                        color: white;
+                        font-size: 24px;
+                        margin-left: 32px;
+                    }
+
+                    .nd3{
+                        width: 410px;
+                        height: 87px;
+                        margin-left: 25px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 23px;
+                        border: none;
+                        background-color: #D9D9D9;
+                        color: black;
+                        font-family: '8bit';
+                        font-size: 48px;
+                        cursor: pointer;
+                        filter: drop-shadow(-25px 27px 0px #131415);
+                        margin-top: 155px;
+                    }
+                }
+            }
+        }
+
+        .news_bd{
+            width: 100%;
+            height: 540px;
+            display: flex;
+
+            .news_t{
+            width: 435px;
+            height: 540px;
+            // background-color: aquamarine;
+
+            >div{
+                width: 410px;
+                height: 289px;
+                background-color: #3B3B3B;
+                position: relative;
+                left: 25px;
+                filter: drop-shadow(-25px 27px 0px #131415);
+            }
+
+            .bigNTTT{
+                color: white;
+                margin-top:20px;
+                font-size: 80px;
+                margin-left: 25px;
+                font-family: '8bit';
+            }
+
+            .whitenews{
+                color: white;
+                font-size: 24px;
+                font-family: 'Arc';
+                margin-top: 8px;
+                margin-left: 25px;
+            }
+            }
+        }
+
+        
+    }
+    
+    
+}
+
+.review{
+    width: 100%;
+    height: 1080px;
+    background-color: #2F2F31;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .r_workspace{
+        width: 1305px;
+        height: 811px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .r_title{
+            font-family: '8bit';
+            color: white;
+            font-size: 128px;
+        }
+
+        .r_place{
+            width: 1305px;
+            height: 647px;
+            display: flex;
+            justify-content: space-between;
+
+            .r_3{
+                width: 410px;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+
+                .r_g{
+                    width: 100%;
+                    height: 90px;
+                    background-color: #3B3B3B;
+                }
+
+                .r_lg{
+                    width: 100%;
+                    height: 385px;
+                    background-color: #555555;
+                }
+
+            }
+
+            .r_itself{
+                width: 870px;
+                height: 100%;
+
+                >div{
+                    width: 845px;
+                    height: 606px;
+                    background-color: #D9D9D9;
+                }
+            }
+        }
+    }
+}
