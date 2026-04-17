@@ -4,6 +4,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import placeholder from '../assets/placeholder.png'
 import arrow from '../assets/arrow.png'
+import stars from '../assets/stars.png'
+import logo2 from '../assets/logo2.png'
+
 
 const api = axios.create({
   baseURL: 'http://localhost:3001/api'
@@ -175,11 +178,51 @@ export default function MainPage(){
                       </div>
 
                       <div className='r_itself'>
-                        <div></div>
+                        <div>
+                          <div className='r_text'>
+                            <p className='r_title'>Загаловок</p>
+                            <p className='r_itext'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sit amet sagittis magna, id rhonascus velit. Nam euismod tristique ipsum, vitae vestibulum leo varius ac. Curabitur gravida purus volutpat neque tempor congue. Ut gravida est eu diam aliquet, vel scelerisque turpis sodales. Aenean non conguera felis, et facilisis quam. Pellentesque urna felis, lacinia vel mollis et, ultrices non urna.</p>
+                            <div>
+                              <p>NICKNAME</p>
+                              <img src={stars} alt="" />
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                 </div>
             </section>
+
+            <footer>
+                <div className='f_workspace'>
+                  <div className='f_links'>
+                    <img src={logo2} alt="" />
+                    <div>
+                        <div className='f_links1'>
+                          <a href="">ГЛАВНАЯ</a>
+                          <a href="">О НАС</a>
+                          <a href="">КОНТАКТЫ</a>
+                          <a href="">ИГРА</a>
+                          <a href="">ЧАТ</a>
+                          <a href="">КАБИНЕТ</a>
+                        </div>
+
+                        <div className='f_links1'>
+                          <a href="">Главная</a>
+                          <a className='fgr' href="">О нас</a>
+                          <a className='fgr2' href="">О нас</a>
+                          <a className='fgr3' href="">О нв</a>
+                          <a className='fgr4' href="">О нв</a>
+                          <a href="">О нв</a>
+                        </div>
+                    </div>
+                  </div>
+
+                  <div className='f_line'></div>
+
+                  <p className='f_text'>633 Rue Saint-Joseph E, bureau 200, <br />Quebec QC G1K 3C1 Canada</p>
+                </div>
+            </footer>
 
             <form onSubmit={handleAdd}>
               <input
