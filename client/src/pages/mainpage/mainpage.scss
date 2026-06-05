@@ -1,11 +1,11 @@
 @font-face {
     font-family: '8bit';
-    src: url('../assets/8bitoperator_jve.ttf');
+    src: url('../../assets/8bitoperator_jve.ttf');
 }
 
 @font-face {
     font-family: 'Arc';
-    src: url('../assets/Architexture.ttf');
+    src: url('../../assets/Architexture.ttf');
 }
 
 *{
@@ -13,13 +13,15 @@
     padding: 0;
 }
 
-header{
+.main_header{
     width: 100%;
-    height: 1080px;
+    height: 1180px;
     background-color: #2F2F31;
     display: flex;
-    justify-content: center;
+    // justify-content: center;
     align-items: center;
+    flex-direction: column;
+    // background-color: aquamarine;
 
     .header_workspace{
         width: 1280px;
@@ -28,6 +30,7 @@ header{
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        margin-top: 110px;
 
         .hw_logo{
 
@@ -86,7 +89,7 @@ header{
                     position: absolute;
                     width: 954px;
                     height: 564px;
-                    top: 420px;
+                    top: 526px;
                     left: 643px;
                     z-index: 0;                    
                 }
@@ -493,76 +496,3 @@ header{
     }
 }
 
-footer{
-    width: 100%;
-    height: 438px;
-    background-color: #1F2022;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    .f_workspace{
-        width: 1315px;
-        height: 252px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-
-        .f_links{
-            width: 1274px;
-            height: 123px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            >div{
-                width: 796px;
-                height: 93px;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                // background-color: #555555;
-
-                .f_links1{
-                    width: 100%;
-                    height: 29px;
-                    display: flex;
-                    gap: 40px;
-
-                    >a{
-                        text-decoration: none;
-                        color: white;
-                        font-size: 24px;
-                    }
-
-                    .fgr{
-                        margin-left: 30px;
-                    }
-
-                    .fgr2{
-                        margin-left: 18px;
-                    }
-
-                    .fgr3{
-                        margin-left: 75px;
-                    }
-
-                    .fgr4{
-                        margin-left: 10px;
-                    }
-                }
-            }
-        }
-
-        .f_line{
-            width: 100%;
-            height: 1px;
-            background-color: white;
-        }
-
-        .f_text{
-            color: white;
-            font-size: 24px;
-        }
-    }
-}

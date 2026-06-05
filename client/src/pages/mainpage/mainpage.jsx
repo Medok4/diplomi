@@ -1,12 +1,13 @@
 import './mainpage.scss'
-import logo from '../assets/logo.png'
+import logo from '../../assets/logo.png'
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import placeholder from '../assets/placeholder.png'
-import arrow from '../assets/arrow.png'
-import stars from '../assets/stars.png'
-import logo2 from '../assets/logo2.png'
-
+import placeholder from '../../assets/placeholder.png'
+import arrow from '../../assets/arrow.png'
+import stars from '../../assets/stars.png'
+import logo2 from '../../assets/logo2.png'
+import Nav_menu from '../../components/navmenu/navmenu';
+import Footer from '../../components/footer/footer';
 
 const api = axios.create({
   baseURL: 'http://localhost:3001/api'
@@ -14,7 +15,7 @@ const api = axios.create({
 
 export default function MainPage(){
 
-    const [description, setDescription] = useState('')
+    // const [description, setDescription] = useState('')
     const [news, setNews] = useState([])
 
     useEffect(() => {
@@ -48,7 +49,10 @@ export default function MainPage(){
 
     return(
         <>
-            <header>
+            <header className='main_header'>
+
+                <Nav_menu/>
+
                 <div className='header_workspace'>
                     <div className='hw_logo'>
                         <img src={logo} alt="" />
@@ -91,7 +95,7 @@ export default function MainPage(){
 
             <section className='authors'>
                 <div className='a_workspace'>
-                    <p className='aw_title'>Основателя:</p>
+                    <p className='aw_title'>Основатели:</p>
 
                     <div className='aw_3divs'>
                         <div className='aw_1div'>
@@ -193,38 +197,9 @@ export default function MainPage(){
                 </div>
             </section>
 
-            <footer>
-                <div className='f_workspace'>
-                  <div className='f_links'>
-                    <img src={logo2} alt="" />
-                    <div>
-                        <div className='f_links1'>
-                          <a href="">ГЛАВНАЯ</a>
-                          <a href="">О НАС</a>
-                          <a href="">КОНТАКТЫ</a>
-                          <a href="">ИГРА</a>
-                          <a href="">ЧАТ</a>
-                          <a href="">КАБИНЕТ</a>
-                        </div>
+            <Footer/>
 
-                        <div className='f_links1'>
-                          <a href="">Главная</a>
-                          <a className='fgr' href="">О нас</a>
-                          <a className='fgr2' href="">О нас</a>
-                          <a className='fgr3' href="">О нв</a>
-                          <a className='fgr4' href="">О нв</a>
-                          <a href="">О нв</a>
-                        </div>
-                    </div>
-                  </div>
-
-                  <div className='f_line'></div>
-
-                  <p className='f_text'>633 Rue Saint-Joseph E, bureau 200, <br />Quebec QC G1K 3C1 Canada</p>
-                </div>
-            </footer>
-
-            <form onSubmit={handleAdd}>
+            {/* <form onSubmit={handleAdd}>
               <input
                 type="text"
                 placeholder="Введите описание новости"
@@ -233,7 +208,7 @@ export default function MainPage(){
                 required
               />
             <button type="submit">Добавить новость</button>
-          </form>
+          </form> */}
         </>
     )
 }

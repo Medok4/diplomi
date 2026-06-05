@@ -1,0 +1,85 @@
+.news_itself{
+    width: 100%;
+    height: 1500px;
+    background-color: #2F2F31;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .news_i_workspace{
+        width: 68%;
+        height: 90%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .n_title{
+            font-family: '8bit';
+            font-size: 80px;
+            color: white;
+        }
+
+        >img{
+            width: 100%;
+            height: 50%;
+        }
+
+        .placeholder{
+            font-family: 'Arc';
+            color: white;
+            font-size: 20px;
+            width: 90%;
+            margin-left: 5%;
+            text-align:justify;
+        }
+
+        .newlinks{
+            width: 100%;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10%;
+            
+            >p{
+                font-family: 'Arc';
+                color: white;
+                font-size: 20px;
+            }
+
+            >div{
+                display: flex;
+                width: 40%;
+                justify-content: space-around;
+
+                >p{
+                    font-family: 'Arc';
+                color: white;
+                font-size: 20px;
+                }
+
+                >a{
+                    font-family: 'Arc';
+                color: white;
+                font-size: 20px;
+                text-decoration: none;
+                }
+            }
+        }
+
+        .Review{
+             width: 100%;
+            height: 150px;
+            // background-color: aquamarine;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            >input{
+                width: 90%;
+                height: 80%;
+            }
+        }
+    }
+}

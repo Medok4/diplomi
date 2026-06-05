@@ -1,0 +1,58 @@
+.nav_space{
+    width: 100%;
+    height: 100px;
+    background-color: #1F2022;
+    display: flex;
+    justify-content: center;
+
+    .nav_workspace{
+        // background-color: aquamarine;
+        height: 100%;
+        width: 1280px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        >a{
+            height: 70%;
+            width: 15%;
+            display: flex;
+        }
+
+        >img{
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav_links{
+            width: 50%;
+            // background-color: yellow;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            >a{
+                text-decoration: none;
+                color: white;
+                font-family: 'Arc';
+                font-size: 17px;
+            }
+
+            .login_text{
+                font-family: 'Arc';
+                font-size: 17px;
+                color: white;
+            }
+
+            .login_button{
+                border: none;
+                background: none;
+                font-family: 'Arc';
+                font-size: 17px;
+                color: white;
+                cursor: pointer;
+            }
+        }
+    }
+}
