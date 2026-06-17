@@ -52,3 +52,15 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .reg_header{
+        height: 70px !important;
+    }
+}
+
+@media (max-width: 425px) {
+    .reg_header{
+        height: 60px !important;
+    }
+}
