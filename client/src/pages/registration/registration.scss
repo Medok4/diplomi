@@ -52,3 +52,41 @@
         }
     }
 }
+
+.license-agreement {
+    width: 80%;                /* как у инпутов и кнопки */
+    margin: 15px auto;
+    label {
+        font-family: 'Arc';
+        color: #aaa;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        input[type="checkbox"] {
+            flex-shrink: 0;
+            accent-color: gray;
+        }
+        .license-text {
+            display: inline;    /* или просто оставить как span по умолчанию */
+            a {
+                color: #aaa;
+                text-decoration: underline;
+                &:hover { color: #fff; }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .reg_header{
+        height: 70px !important;
+    }
+}
+
+@media (max-width: 425px) {
+    .reg_header{
+        height: 60px !important;
+    }
+}

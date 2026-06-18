@@ -46,6 +46,14 @@ export default function Registration(){
                     <input type="password" placeholder='Введите пароль' value={password} onChange={(e) => setPassword(e.target.value)} required/>
                     <input type="password" placeholder='Подтвердите пароль' value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required/>
                     <input type="text" placeholder='Введите никнейм' value={username} onChange={(e) => setUsername(e.target.value)} required/>
+                    <div className="license-agreement">
+                        <label>
+                            <input type="checkbox" required />
+                            <span className="license-text">
+                                Я принимаю условия <Link to="/license">лицензионного соглашения</Link>
+                            </span>
+                        </label>
+                    </div>
                     <Link to="/login">Уже есть аккаунт? Войдите</Link>
                     <button type='submit'>Зарегистрироваться</button>
                 </form>

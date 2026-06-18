@@ -1,85 +1,167 @@
-.news_itself{
+/* Общие стили для контейнеров статей и игр */
+.news_itself,
+.news_itself1 {
     width: 100%;
-    height: 1500px;
+    min-height: 100vh;        /* вместо фиксированной высоты */
     background-color: #2F2F31;
     display: flex;
     justify-content: center;
+    align-items: flex-start;  /* выравнивание по верху */
+    padding: 40px 0;          /* отступы сверху/снизу */
+}
+
+.news_i_workspace,
+.news_i_workspace1 {
+    width: 68%;
+    max-width: 1200px;
+    height: auto;             /* вместо 90% */
+    display: flex;
+    flex-direction: column;
+    /* убираем justify-content: space-between, чтобы контент не растягивался */
+    background-color: transparent;
+}
+
+.n_title {
+    font-family: '8bit';
+    font-size: 80px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.placeholder,
+.placeholder1 {
+    font-family: 'Arc';
+    color: white;
+    font-size: 20px;
+    width: 90%;
+    margin: 20px auto;
+    text-align: justify;
+}
+
+/* Стили для iframe на странице игры */
+.news_i_workspace1 iframe {
+    width: 100%;
+    height: 75vh;               /* игра будет занимать 80% высоты экрана */
+    max-height: 800px;          /* ограничение, чтобы не слишком высоко */
+    border: none;
+    display: block;            /* убирает лишние отступы */
+    overflow: hidden;          /* прячет прокрутку внутри iframe */
+    background: #000; 
+}
+
+/* Блоки ссылок и отзывов (оставляем как есть) */
+.newlinks,
+.newlinks1 {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    gap: 10%;
+    /* остальное */
+}
 
-    .news_i_workspace{
-        width: 68%;
-        height: 90%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+.Review {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* ... */
+}
 
-        .n_title{
-            font-family: '8bit';
-            font-size: 80px;
-            color: white;
-        }
-
-        >img{
-            width: 100%;
-            height: 50%;
-        }
-
-        .placeholder{
-            font-family: 'Arc';
-            color: white;
-            font-size: 20px;
-            width: 90%;
-            margin-left: 5%;
-            text-align:justify;
-        }
-
-        .newlinks{
-            width: 100%;
-            height: 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 10%;
-            
-            >p{
-                font-family: 'Arc';
-                color: white;
-                font-size: 20px;
-            }
-
-            >div{
-                display: flex;
-                width: 40%;
-                justify-content: space-around;
-
-                >p{
-                    font-family: 'Arc';
-                color: white;
-                font-size: 20px;
-                }
-
-                >a{
-                    font-family: 'Arc';
-                color: white;
-                font-size: 20px;
-                text-decoration: none;
-                }
-            }
-        }
-
-        .Review{
-             width: 100%;
-            height: 150px;
-            // background-color: aquamarine;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            >input{
-                width: 90%;
-                height: 80%;
-            }
-        }
+/* Адаптивность для планшетов (≤768px) */
+@media (max-width: 768px) {
+    .news_i_workspace,
+    .news_i_workspace1 {
+        width: 90%;
     }
+
+    .news_i_workspace1 iframe {
+        max-height: 60vh;
+        display: none;
+    }
+
+    .n_title {
+        font-size: 40px;
+        // text-align: center;
+        // width: 100%;
+    }
+
+    
+    .placeholder,
+    .placeholder1 {
+        font-size: 16px;
+        width: 100%;
+        margin: 15px 0;
+    }
+
+    .newlinks,
+    .newlinks1 {
+        height: auto;
+        padding: 15px 0;
+        gap: 15px;
+        width: 100%;
+        // background-color: blue;
+    }
+
+    .newlinks1 > div {
+        width: 100%;
+        height: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0px;
+        // background-color: aquamarine;
+        // margin-right: 100px;
+
+    }
+}
+
+/* Адаптивность для телефонов (≤425px) */
+@media (max-width: 425px) {
+    .news_itself,
+    .news_itself1 {
+        padding: 20px 0;
+    }
+
+    .news_i_workspace1 iframe {
+        max-height: 40vh;
+        aspect-ratio: 16 / 9;
+    }
+
+    .n_title {
+        font-size: 28px;
+    }
+
+    
+
+    .placeholder,
+    .placeholder1 {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .newlinks,
+    .newlinks1 {
+        gap: 10px;
+    }
+
+    .newlinks1 > div {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        margin-right: 60px;
+    }
+
+    .Review {
+        height: 120px;
+    }
+
+    .Review > input {
+        width: 95%;
+        height: 70%;
+    }
+
 }

@@ -34,6 +34,14 @@ export default function Login(){
                     <p>Авторизация</p>
                     <input type="email" placeholder='Введите email' value={email} onChange={(e) => setEmail(e.target.value)}/>
                     <input type="password" placeholder='Введите пароль' value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <div className="license-agreement">
+                        <label>
+                            <input type="checkbox" required />
+                            <span className="license-text">
+                                Я принимаю условия <Link to="/license">лицензионного соглашения</Link>
+                            </span>
+                        </label>
+                    </div>
                     <Link to="/registration">Нет аккаунта? Зарегистрируйтесь</Link>
                     <button type='submit'>Войти</button>
                 </form>

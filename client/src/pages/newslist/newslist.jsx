@@ -7,82 +7,57 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
-const api = axios.create({
-  baseURL: 'http://localhost:3001/api'
-});
+const API_URL = 'http://localhost:3001';
 
 export default function Newslist(){
 
-    const [news, setNews] = useState([])
+    const [articles, setArticles] = useState([]);
     const {user} = useAuth()
-    const [description, setDescription] = useState('')
 
     useEffect(() => {
-        fetchNews();
-      }, []);
-
-      const fetchNews = async () => {
-    try {
-      const response = await api.get('/getnews');
-      setNews(response.data);
-    } catch (err) {
-      console.error('Error fetching news:', err.response?.data || err.message);
-    }
-  };
-
-    const handleAdd = async (e) => {
-    e.preventDefault();
-    
-    try {
-      const response = await api.post('/addnews', {
-        description
-      });
-      
-      setDescription('');
-    } catch (err) {
-      const errorMessage = err.response?.data?.error || 'add news failed';
-      setMessage(errorMessage);
-    }
-  };
+        const fetchArticles = async () => {
+            const res = await axios.get(`${API_URL}/api/articles`);
+            setArticles(res.data);
+        };
+        fetchArticles();
+    }, []);
 
     return(
         <>
             <Nav_menu/>
-            <div className='news_space'>
-                <div className='news_workspace'>
-                  <p>Новости</p>
-                    {news.map(news => (
-                  <div key={news.id} className='news_t'>
-                      <div></div>
-                      
-                      <Link to={'/news'} className='bigNTTT'>Новость:</Link>
-                      <p className='whitenews'>{news.description}</p>
-                  </div>
+                <section className='news_space'>
+                  <div className='news_wspace'>
+                    <h1>Новости:</h1>
+                    <div className='news_listt'>
+                      {articles.map(article => (
+                        <div className='newit' key={article.id} >
+                          <Link to={`/article/${article.id}`}>
+                            <div>
+                                <img src={article.cover} alt="" />
+                                <h2>{article.type}</h2>
+                                <p>{article.description}</p>
+                              </div>
+                          </Link>
+                            
+                            
+                        </div>
                     ))}
-                </div>
-                
+                    </div>
                     
 
-            </div>
-
-            {user ? (
+                    {user ? (
                       <>
                         {user.role === 'admin' && (
-                          <form className='final' onSubmit={handleAdd}>
-                              <input
-                                type="text"
-                                placeholder="Введите описание новости"
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
-                                required
-                              />
-                            <button type="submit">Добавить новость</button>
-                          </form> 
+                          <Link to='/createa'><button className='create_button'>Создать статью</button></Link>
                         )}
                       </>
                     ) : (
                       <p></p>
                     )}
+                  </div>
+                    
+                  
+                </section>
             <Footer/>
         </>
     )

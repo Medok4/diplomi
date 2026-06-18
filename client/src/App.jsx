@@ -8,6 +8,12 @@ import Newslist from "./pages/newslist/newslist";
 import Gamelist from "./pages/gamelist/gamelist";
 import News from "./pages/news/news";
 import Game from "./pages/game/game";
+import CreateArticle from "./pages/createarticle/cratearticle";
+import EditArticle from "./pages/editarticle/editarticle";
+import CreateGame from "./pages/creategame/crategame";
+import EditGame from "./pages/editgame/editgame";
+import About from './pages/about/About';
+import License from './pages/license/License';
 
 function App() {
   
@@ -22,8 +28,14 @@ function App() {
             <Route path="/profile" element={<Profile/>}/>
             <Route path="/newslist" element={<Newslist/>}/>
             <Route path="/gamelist" element={<Gamelist/>}/>
-            <Route path="/news" element={<News/>}/>         
-            <Route path="/game" element={<Game/>}/>         
+            <Route path="/article/:id" element={<News/>}/>         
+            <Route path="/game/:id" element={<Game/>}/>         
+            <Route path="/createa" element={<CreateArticle/>}/>  
+            <Route path="/edit/:id" element={<EditArticle />} />   
+            <Route path="/edit1/:id" element={<EditGame />} />   
+            <Route path="/createg" element={<CreateGame/>}/> 
+            <Route path="/about" element={<About />} />
+            <Route path="/license" element={<License />} />  
           </Routes>
         </BrowserRouter>
       </AuthProvider>

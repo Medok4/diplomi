@@ -6,52 +6,115 @@
     justify-content: center;
 
     .nav_workspace{
-        // background-color: aquamarine;
         height: 100%;
         width: 1280px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        position: relative;
 
-        >a{
-            height: 70%;
+        > a{
+            height: 60%;
             width: 15%;
             display: flex;
-        }
-
-        >img{
-            height: 100%;
-            cursor: pointer;
+            img { width: 100%; height: auto; }
         }
 
         .nav_links{
             width: 50%;
-            // background-color: yellow;
             height: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
 
-            >a{
+            > a, .login_text, .login_button {
                 text-decoration: none;
                 color: white;
                 font-family: 'Arc';
                 font-size: 17px;
-            }
-
-            .login_text{
-                font-family: 'Arc';
-                font-size: 17px;
-                color: white;
-            }
-
-            .login_button{
-                border: none;
                 background: none;
-                font-family: 'Arc';
-                font-size: 17px;
-                color: white;
+                border: none;
                 cursor: pointer;
+            }
+            .login_button { cursor: pointer; }
+        }
+
+        /* Бургер-иконка (скрыта на десктопе) */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            .bar {
+                width: 25px;
+                height: 3px;
+                background-color: white;
+                transition: 0.3s;
+                border-radius: 3px;
+            }
+            &.open .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            &.open .bar:nth-child(2) { opacity: 0; }
+            &.open .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        }
+
+        /* Мобильное меню (выпадающее) */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100px;
+            right: 0;
+            width: 100%;
+            background-color: #1F2022;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 15px;
+            z-index: 1000;
+            // border-top: 1px solid #333;
+        
+            a, button {
+                color: white;
+                font-family: 'Arc';
+                font-size: 18px;
+                text-decoration: none;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+            &.open { display: flex; }
+        }
+    }
+}
+
+/* Планшеты и мобильные */
+@media (max-width: 768px) {
+    .nav_space {
+        height: 70px;
+        .nav_workspace {
+            width: 95%;
+            > a { height: 60%; width: 20%; }
+            .nav_links {
+                display: none; /* скрываем обычные ссылки */
+            }
+            .burger-menu {
+                display: flex; /* показываем бургер */
+            }
+            .mobile-menu {
+                top: 69px;
+                width: 100%;
+            }
+        }
+    }
+}
+
+@media (max-width: 425px) {
+    .nav_space {
+        height: 60px;
+        .nav_workspace {
+            > a { height: 50%; width: 25%; }
+            .mobile-menu {
+                top: 60px;
+                a, button { font-size: 16px; }
             }
         }
     }
